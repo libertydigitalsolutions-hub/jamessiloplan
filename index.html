@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Growth Strategy — James Grafton Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --gold: #C9A84C;
+ --gold2: #E8C96A;
+ --gold-dim: rgba(201,168,76,0.15);
+ --dark: #0E0E10;
+ --dark2: #141416;
+ --dark3: #1C1C20;
+ --dark4: #242428;
+ --text: #EDE9E0;
+ --muted: #7A766E;
+ --dim: #3A3830;
+ --white: #FFFFFF;
+ --green: #4CAF7C;
+ --blue: #5B9BD5;
+ --red: #E05C4C;
+ }
+
+ *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: 'Syne', sans-serif;
+ background: var(--dark);
+ color: var(--text);
+ overflow-x: hidden;
+ cursor: default;
+ }
+
+ /* ── NOISE OVERLAY ── */
+ body::before {
+ content: '';
+ position: fixed;
+ inset: 0;
+ background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+ pointer-events: none;
+ z-index: 1000;
+ opacity: 0.6;
+ }
+
+ /* ── NAVIGATION ── */
+ nav {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ z-index: 500;
+ padding: 24px 60px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ transition: background 0.4s, padding 0.3s;
+ }
+ nav.scrolled {
+ background: rgba(14,14,16,0.92);
+ backdrop-filter: blur(16px);
+ padding: 16px 60px;
+ border-bottom: 1px solid rgba(201,168,76,0.1);
+ }
+ .nav-logo {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 17px;
+ font-weight: 300;
+ letter-spacing: 4px;
+ text-transform: uppercase;
+ color: var(--gold);
+ }
+ .nav-links {
+ display: flex;
+ gap: 36px;
+ list-style: none;
+ }
+ .nav-links a {
+ font-size: 11px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ color: var(--muted);
+ text-decoration: none;
+ transition: color 0.2s;
+ }
+ .nav-links a:hover { color: var(--gold); }
+
+ /* ── SECTIONS ── */
+ section { position: relative; }
+
+ /* ── HERO ── */
+ .hero {
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ padding: 120px 60px 80px;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .hero-bg {
+ position: absolute;
+ inset: 0;
+ background:
+ radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+ radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+ linear-gradient(180deg, #0E0E10 0%, #111114 100%);
+ }
+
+ .hero-grid-lines {
+ position: absolute;
+ inset: 0;
+ background-image:
+ linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+ background-size: 80px 80px;
+ mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+ }
+
+ .hero-content { position: relative; z-index: 2; max-width: 1100px; }
+
+ .hero-eyebrow {
+ font-family: 'DM Mono', monospace;
+ font-size: 11px;
+ letter-spacing: 4px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 28px;
+ opacity: 0;
+ animation: fadeUp 0.8s 0.2s forwards;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .hero-eyebrow::before {
+ content: '';
+ width: 40px;
+ height: 1px;
+ background: var(--gold);
+ display: block;
+ }
+
+ .hero-title {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: clamp(52px, 8vw, 108px);
+ font-weight: 300;
+ line-height: 0.92;
+ letter-spacing: -1px;
+ margin-bottom: 32px;
+ opacity: 0;
+ animation: fadeUp 0.9s 0.4s forwards;
+ }
+ .hero-title em {
+ font-style: italic;
+ color: var(--gold);
+ }
+ .hero-title .outline {
+ -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+ color: transparent;
+ }
+
+ .hero-sub {
+ font-size: 15px;
+ font-weight: 400;
+ color: var(--muted);
+ max-width: 520px;
+ line-height: 1.8;
+ margin-bottom: 52px;
+ opacity: 0;
+ animation: fadeUp 0.9s 0.6s forwards;
+ }
+
+ .hero-cta {
+ display: inline-flex;
+ align-items: center;
+ gap: 12px;
+ background: var(--gold);
+ color: var(--dark);
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ padding: 18px 36px;
+ text-decoration: none;
+ transition: all 0.25s;
+ opacity: 0;
+ animation: fadeUp 0.9s 0.8s forwards;
+ }
+ .hero-cta:hover {
+ background: var(--gold2);
+ gap: 20px;
+ }
+
+ .hero-stat-strip {
+ position: absolute;
+ bottom: 48px;
+ right: 60px;
+ display: flex;
+ gap: 48px;
+ opacity: 0;
+ animation: fadeUp 0.9s 1s forwards;
+ }
+ .hero-stat { text-align: right; }
+ .hero-stat .num {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 42px;
+ font-weight: 300;
+ color: var(--gold);
+ line-height: 1;
+ }
+ .hero-stat .lbl {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ color: var(--muted);
+ margin-top: 4px;
+ }
+
+ /* ── DIVIDER ── */
+ .divider {
+ display: flex;
+ align-items: center;
+ gap: 20px;
+ padding: 0 60px;
+ margin: 8px 0;
+ }
+ .divider-line { flex: 1; height: 1px; background: var(--dim); }
+ .divider-diamond {
+ width: 6px; height: 6px;
+ background: var(--gold);
+ transform: rotate(45deg);
+ flex-shrink: 0;
+ }
+
+ /* ── SECTION WRAPPER ── */
+ .section-wrap {
+ padding: 100px 60px;
+ max-width: 1200px;
+ margin: 0 auto;
+ }
+
+ .section-label {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 4px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .section-label::before {
+ content: '';
+ width: 28px;
+ height: 1px;
+ background: var(--gold);
+ }
+
+ .section-title {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: clamp(38px, 5vw, 64px);
+ font-weight: 300;
+ line-height: 1.05;
+ margin-bottom: 20px;
+ }
+ .section-title em { font-style: italic; color: var(--gold); }
+
+ .section-desc {
+ font-size: 15px;
+ color: var(--muted);
+ line-height: 1.85;
+ max-width: 580px;
+ }
+
+ /* ── OPPORTUNITY SECTION ── */
+ .opportunity-bg {
+ background: var(--dark2);
+ border-top: 1px solid var(--dim);
+ border-bottom: 1px solid var(--dim);
+ }
+
+ .opp-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 60px;
+ margin-top: 60px;
+ align-items: start;
+ }
+
+ .opp-left {}
+
+ .big-number {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 96px;
+ font-weight: 300;
+ color: var(--gold);
+ line-height: 0.9;
+ margin-bottom: 12px;
+ }
+ .big-number span {
+ font-size: 48px;
+ vertical-align: super;
+ }
+
+ .big-desc {
+ font-size: 14px;
+ color: var(--muted);
+ line-height: 1.8;
+ max-width: 380px;
+ margin-bottom: 36px;
+ }
+
+ .kd-bar-list { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+ .kd-item {}
+ .kd-item-head {
+ display: flex;
+ justify-content: space-between;
+ margin-bottom: 6px;
+ font-size: 12px;
+ color: var(--text);
+ }
+ .kd-item-head .pct {
+ font-family: 'DM Mono', monospace;
+ font-size: 11px;
+ color: var(--gold);
+ }
+ .kd-track {
+ height: 4px;
+ background: var(--dark4);
+ border-radius: 2px;
+ overflow: hidden;
+ }
+ .kd-fill {
+ height: 100%;
+ border-radius: 2px;
+ background: var(--gold);
+ transform-origin: left;
+ transform: scaleX(0);
+ transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+ }
+ .kd-fill.animate { transform: scaleX(1); }
+
+ .opp-right {}
+ .keyword-table { width: 100%; border-collapse: collapse; }
+ .keyword-table th {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ color: var(--muted);
+ padding: 10px 14px;
+ text-align: left;
+ border-bottom: 1px solid var(--dim);
+ }
+ .keyword-table td {
+ padding: 14px 14px;
+ font-size: 12.5px;
+ border-bottom: 1px solid rgba(255,255,255,0.03);
+ vertical-align: middle;
+ }
+ .keyword-table tr:hover td { background: rgba(201,168,76,0.03); }
+ .kw-pill {
+ display: inline-block;
+ padding: 2px 8px;
+ border-radius: 3px;
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ font-weight: 500;
+ }
+ .kw-low { background: rgba(76,175,124,0.12); color: #4CAF7C; }
+ .kw-med { background: rgba(201,168,76,0.12); color: var(--gold); }
+ .kw-high { background: rgba(224,92,76,0.12); color: #E05C4C; }
+
+ .quick-wins-strip {
+ background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+ border: 1px solid rgba(201,168,76,0.2);
+ border-radius: 2px;
+ padding: 24px 28px;
+ margin-top: 28px;
+ }
+ .qw-label {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 14px;
+ }
+ .qw-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+ .qw-tag {
+ font-size: 11px;
+ font-family: 'DM Mono', monospace;
+ color: var(--text);
+ background: rgba(255,255,255,0.04);
+ border: 1px solid var(--dim);
+ padding: 5px 12px;
+ border-radius: 2px;
+ transition: border-color 0.2s, color 0.2s;
+ }
+ .qw-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+ /* ── STRATEGY SECTION ── */
+ .strategy-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 2px;
+ margin-top: 60px;
+ background: var(--dim);
+ }
+ .strategy-card {
+ background: var(--dark);
+ padding: 40px 32px;
+ position: relative;
+ overflow: hidden;
+ transition: background 0.3s;
+ }
+ .strategy-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background: var(--gold);
+ transform: scaleX(0);
+ transform-origin: left;
+ transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+ }
+ .strategy-card:hover::before { transform: scaleX(1); }
+ .strategy-card:hover { background: var(--dark2); }
+
+ .card-num {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 64px;
+ font-weight: 300;
+ color: var(--dim);
+ line-height: 1;
+ margin-bottom: 20px;
+ transition: color 0.3s;
+ }
+ .strategy-card:hover .card-num { color: rgba(201,168,76,0.2); }
+
+ .card-title {
+ font-size: 16px;
+ font-weight: 600;
+ color: var(--text);
+ margin-bottom: 10px;
+ letter-spacing: 0.5px;
+ }
+ .card-desc {
+ font-size: 13px;
+ color: var(--muted);
+ line-height: 1.8;
+ margin-bottom: 20px;
+ }
+ .card-list {
+ list-style: none;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+ .card-list li {
+ font-size: 11.5px;
+ color: var(--muted);
+ display: flex;
+ gap: 8px;
+ align-items: flex-start;
+ }
+ .card-list li::before {
+ content: '→';
+ color: var(--gold);
+ font-size: 10px;
+ margin-top: 2px;
+ flex-shrink: 0;
+ }
+
+ /* ── SILOS SECTION ── */
+ .silos-bg { background: var(--dark2); border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); }
+
+ .silos-intro {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ margin-bottom: 60px;
+ align-items: end;
+ }
+
+ .silo-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+ }
+ .silo-card {
+ border: 1px solid var(--dim);
+ padding: 28px 24px;
+ position: relative;
+ transition: border-color 0.3s, transform 0.3s;
+ background: var(--dark);
+ }
+ .silo-card:hover {
+ border-color: var(--gold);
+ transform: translateY(-3px);
+ }
+ .silo-icon {
+ font-size: 24px;
+ margin-bottom: 14px;
+ display: block;
+ }
+ .silo-name {
+ font-size: 13px;
+ font-weight: 600;
+ color: var(--text);
+ margin-bottom: 6px;
+ }
+ .silo-kw {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ color: var(--gold);
+ margin-bottom: 12px;
+ }
+ .silo-desc {
+ font-size: 12px;
+ color: var(--muted);
+ line-height: 1.7;
+ }
+ .silo-badge {
+ position: absolute;
+ top: 14px;
+ right: 14px;
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 1px;
+ padding: 3px 8px;
+ border-radius: 2px;
+ }
+ .badge-fast { background: rgba(76,175,124,0.12); color: #4CAF7C; }
+ .badge-core { background: rgba(201,168,76,0.12); color: var(--gold); }
+
+ /* ── FIRESIDE SECTION ── */
+ .fireside-layout {
+ display: grid;
+ grid-template-columns: 1fr 1.2fr;
+ gap: 80px;
+ margin-top: 60px;
+ align-items: start;
+ }
+
+ .fireside-stat-block {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 2px;
+ background: var(--dim);
+ margin-bottom: 32px;
+ }
+ .fs-stat {
+ background: var(--dark2);
+ padding: 28px 22px;
+ text-align: center;
+ }
+ .fs-num {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 44px;
+ font-weight: 300;
+ color: var(--gold);
+ line-height: 1;
+ margin-bottom: 6px;
+ }
+ .fs-lbl {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ color: var(--muted);
+ }
+
+ .fireside-quote {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 28px;
+ font-weight: 300;
+ font-style: italic;
+ line-height: 1.4;
+ color: var(--text);
+ border-left: 2px solid var(--gold);
+ padding-left: 24px;
+ margin-bottom: 16px;
+ }
+ .fireside-quote-attr {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 2px;
+ color: var(--muted);
+ padding-left: 26px;
+ }
+
+ .channel-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+ .channel-item {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ padding: 16px 20px;
+ background: var(--dark3);
+ border: 1px solid var(--dim);
+ transition: border-color 0.2s;
+ }
+ .channel-item:hover { border-color: rgba(201,168,76,0.3); }
+ .channel-icon { font-size: 18px; flex-shrink: 0; }
+ .channel-info {}
+ .channel-name { font-size: 13px; font-weight: 600; color: var(--text); }
+ .channel-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+ .channel-reach {
+ margin-left: auto;
+ font-family: 'DM Mono', monospace;
+ font-size: 11px;
+ color: var(--gold);
+ flex-shrink: 0;
+ }
+
+ /* ── TIMELINE SECTION ── */
+ .timeline-section { background: var(--dark); }
+
+ .timeline-head {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ margin-bottom: 60px;
+ align-items: end;
+ }
+
+ .timeline {
+ position: relative;
+ padding-left: 0;
+ }
+ .timeline::before {
+ content: '';
+ position: absolute;
+ left: 28px;
+ top: 0;
+ bottom: 0;
+ width: 1px;
+ background: linear-gradient(180deg, var(--gold) 0%, var(--dim) 80%);
+ }
+
+ .tl-item {
+ display: grid;
+ grid-template-columns: 56px 1fr;
+ gap: 28px;
+ margin-bottom: 40px;
+ position: relative;
+ }
+ .tl-dot-col {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ padding-top: 4px;
+ }
+ .tl-dot {
+ width: 14px;
+ height: 14px;
+ border-radius: 50%;
+ border: 2px solid var(--gold);
+ background: var(--dark);
+ flex-shrink: 0;
+ transition: background 0.3s;
+ position: relative;
+ z-index: 2;
+ }
+ .tl-item:hover .tl-dot { background: var(--gold); }
+
+ .tl-content {
+ padding-bottom: 32px;
+ border-bottom: 1px solid rgba(255,255,255,0.04);
+ }
+ .tl-item:last-child .tl-content { border-bottom: none; }
+
+ .tl-month {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 6px;
+ }
+ .tl-title {
+ font-size: 17px;
+ font-weight: 600;
+ color: var(--text);
+ margin-bottom: 8px;
+ }
+ .tl-desc {
+ font-size: 13px;
+ color: var(--muted);
+ line-height: 1.75;
+ margin-bottom: 14px;
+ }
+ .tl-deliverables {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+ .tl-tag {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ color: var(--muted);
+ background: var(--dark3);
+ border: 1px solid var(--dim);
+ padding: 3px 10px;
+ border-radius: 2px;
+ }
+ .tl-kpi {
+ margin-top: 12px;
+ font-size: 12px;
+ color: var(--gold);
+ font-family: 'DM Mono', monospace;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+ .tl-kpi::before { content: '↑'; }
+
+ /* ── OUTCOMES SECTION (THE BIG ONE) ── */
+ .outcomes-bg {
+ background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 50%, var(--dark) 100%);
+ border-top: 1px solid var(--dim);
+ border-bottom: 1px solid var(--dim);
+ overflow: hidden;
+ position: relative;
+ }
+ .outcomes-bg::before {
+ content: '';
+ position: absolute;
+ top: -200px;
+ left: 50%;
+ transform: translateX(-50%);
+ width: 800px;
+ height: 800px;
+ background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+ pointer-events: none;
+ }
+
+ .outcomes-intro {
+ text-align: center;
+ margin-bottom: 80px;
+ position: relative;
+ z-index: 2;
+ }
+ .outcomes-intro .section-label { justify-content: center; }
+ .outcomes-intro .section-label::before { display: none; }
+ .outcomes-intro .section-title { max-width: 700px; margin: 0 auto 20px; }
+ .outcomes-intro .section-desc { margin: 0 auto; text-align: center; }
+
+ .outcomes-big-grid {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 2px;
+ background: var(--dim);
+ margin-bottom: 60px;
+ position: relative;
+ z-index: 2;
+ }
+ .outcome-card {
+ background: var(--dark2);
+ padding: 44px 28px;
+ text-align: center;
+ position: relative;
+ overflow: hidden;
+ }
+ .outcome-card::after {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: linear-gradient(90deg, transparent, var(--gold), transparent);
+ opacity: 0;
+ transition: opacity 0.4s;
+ }
+ .outcome-card:hover::after { opacity: 1; }
+
+ .outcome-before {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 2px;
+ color: var(--muted);
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+ .outcome-before-val {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 28px;
+ color: var(--muted);
+ line-height: 1;
+ margin-bottom: 20px;
+ font-weight: 300;
+ }
+ .outcome-arrow {
+ font-size: 20px;
+ color: var(--gold);
+ margin-bottom: 20px;
+ display: block;
+ }
+ .outcome-after {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 2px;
+ color: var(--gold);
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+ .outcome-after-val {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 52px;
+ font-weight: 300;
+ color: var(--text);
+ line-height: 1;
+ margin-bottom: 6px;
+ }
+ .outcome-label {
+ font-size: 12px;
+ color: var(--muted);
+ line-height: 1.5;
+ }
+
+ .outcomes-detail-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 20px;
+ position: relative;
+ z-index: 2;
+ }
+ .outcome-detail {
+ border: 1px solid var(--dim);
+ padding: 28px 24px;
+ background: var(--dark3);
+ transition: border-color 0.3s;
+ }
+ .outcome-detail:hover { border-color: rgba(201,168,76,0.3); }
+ .od-icon { font-size: 22px; margin-bottom: 14px; display: block; }
+ .od-title {
+ font-size: 14px;
+ font-weight: 600;
+ color: var(--text);
+ margin-bottom: 8px;
+ }
+ .od-value {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 36px;
+ font-weight: 300;
+ color: var(--gold);
+ line-height: 1;
+ margin-bottom: 8px;
+ }
+ .od-desc {
+ font-size: 12px;
+ color: var(--muted);
+ line-height: 1.7;
+ }
+
+ /* ── COMPETITIVE EDGE ── */
+ .comp-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 60px;
+ margin-top: 60px;
+ }
+ .comp-table { width: 100%; border-collapse: collapse; }
+ .comp-table th {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ color: var(--muted);
+ padding: 10px 14px;
+ text-align: left;
+ border-bottom: 1px solid var(--dim);
+ }
+ .comp-table td {
+ padding: 14px;
+ font-size: 12.5px;
+ border-bottom: 1px solid rgba(255,255,255,0.03);
+ vertical-align: middle;
+ }
+ .comp-table td:first-child { color: var(--muted); font-size: 12px; }
+ .comp-table td.them { color: var(--muted); }
+ .comp-table td.us { color: var(--green); font-weight: 600; }
+ .comp-table tr:hover td { background: rgba(255,255,255,0.01); }
+
+ .differentiators { display: flex; flex-direction: column; gap: 16px; }
+ .diff-item {
+ display: flex;
+ gap: 18px;
+ padding: 20px 22px;
+ background: var(--dark2);
+ border: 1px solid var(--dim);
+ align-items: flex-start;
+ transition: border-color 0.2s;
+ }
+ .diff-item:hover { border-color: rgba(201,168,76,0.3); }
+ .diff-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+ .diff-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+ .diff-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+ /* ── INVESTMENT SECTION ── */
+ .investment-bg { background: var(--dark2); border-top: 1px solid var(--dim); }
+
+ .investment-layout {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ margin-top: 60px;
+ }
+ .investment-card {
+ background: var(--dark);
+ border: 1px solid var(--dim);
+ padding: 40px 36px;
+ }
+ .inv-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ margin-bottom: 28px;
+ padding-bottom: 20px;
+ border-bottom: 1px solid var(--dim);
+ }
+ .inv-title { font-size: 18px; font-weight: 700; color: var(--text); }
+ .inv-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+ .inv-badge {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 1px;
+ background: rgba(201,168,76,0.12);
+ color: var(--gold);
+ border: 1px solid rgba(201,168,76,0.3);
+ padding: 5px 12px;
+ border-radius: 2px;
+ }
+ .inv-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+ .inv-list li {
+ display: flex;
+ gap: 12px;
+ font-size: 13px;
+ color: var(--muted);
+ align-items: flex-start;
+ }
+ .inv-list li::before {
+ content: '';
+ color: var(--green);
+ font-size: 12px;
+ flex-shrink: 0;
+ margin-top: 1px;
+ }
+ .inv-list li strong { color: var(--text); }
+
+ .roi-box {
+ background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.04));
+ border: 1px solid rgba(201,168,76,0.25);
+ padding: 28px 32px;
+ margin-top: 32px;
+ }
+ .roi-label {
+ font-family: 'DM Mono', monospace;
+ font-size: 9px;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 10px;
+ }
+ .roi-calc {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 22px;
+ font-weight: 300;
+ color: var(--text);
+ line-height: 1.5;
+ }
+ .roi-calc strong { color: var(--gold); font-weight: 400; }
+
+ /* ── FOOTER CTA ── */
+ .footer-cta {
+ min-height: 60vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ text-align: center;
+ padding: 100px 60px;
+ position: relative;
+ overflow: hidden;
+ }
+ .footer-cta-bg {
+ position: absolute;
+ inset: 0;
+ background:
+ radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+ var(--dark);
+ }
+ .footer-cta-grid {
+ position: absolute;
+ inset: 0;
+ background-image:
+ linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+ background-size: 60px 60px;
+ mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black, transparent);
+ }
+ .footer-cta-content { position: relative; z-index: 2; }
+ .footer-eyebrow {
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 4px;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 20px;
+ }
+ .footer-title {
+ font-family: 'Cormorant Garamond', serif;
+ font-size: clamp(36px, 5vw, 72px);
+ font-weight: 300;
+ line-height: 1.05;
+ margin-bottom: 20px;
+ }
+ .footer-title em { font-style: italic; color: var(--gold); }
+ .footer-desc {
+ font-size: 15px;
+ color: var(--muted);
+ max-width: 480px;
+ margin: 0 auto 40px;
+ line-height: 1.8;
+ }
+ .footer-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 12px;
+ background: var(--gold);
+ color: var(--dark);
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ padding: 20px 44px;
+ cursor: pointer;
+ border: none;
+ transition: all 0.25s;
+ }
+ .footer-btn:hover { background: var(--gold2); gap: 20px; }
+
+ .footer-bottom {
+ text-align: center;
+ padding: 32px;
+ border-top: 1px solid var(--dim);
+ font-family: 'DM Mono', monospace;
+ font-size: 10px;
+ letter-spacing: 2px;
+ color: var(--dim);
+ }
+
+ /* ── ANIMATIONS ── */
+ @keyframes fadeUp {
+ from { opacity: 0; transform: translateY(24px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ .reveal {
+ opacity: 0;
+ transform: translateY(28px);
+ transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+ }
+ .reveal.visible {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ .reveal-delay-1 { transition-delay: 0.1s; }
+ .reveal-delay-2 { transition-delay: 0.2s; }
+ .reveal-delay-3 { transition-delay: 0.3s; }
+ .reveal-delay-4 { transition-delay: 0.4s; }
+ .reveal-delay-5 { transition-delay: 0.5s; }
+
+ /* ── COUNTER ── */
+ .counter { display: inline; }
+
+ /* ── PROGRESS BAR ANIM ── */
+ .progress-bar {
+ height: 2px;
+ position: fixed;
+ top: 0;
+ left: 0;
+ background: var(--gold);
+ z-index: 999;
+ transition: width 0.1s;
+ }
+
+ /* ── SCROLLBAR ── */
+ ::-webkit-scrollbar { width: 4px; }
+ ::-webkit-scrollbar-track { background: var(--dark); }
+ ::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+ ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+ @media (max-width: 900px) {
+ nav { padding: 20px 24px; }
+ nav.scrolled { padding: 14px 24px; }
+ .nav-links { display: none; }
+ .hero { padding: 100px 24px 60px; }
+ .hero-stat-strip { position: relative; bottom: auto; right: auto; margin-top: 40px; justify-content: flex-start; }
+ .section-wrap { padding: 70px 24px; }
+ .opp-grid, .fireside-layout, .timeline-head, .comp-grid, .investment-layout, .silos-intro { grid-template-columns: 1fr; gap: 40px; }
+ .outcomes-big-grid { grid-template-columns: repeat(2, 1fr); }
+ .strategy-grid, .silo-grid, .outcomes-detail-grid { grid-template-columns: 1fr; }
+ .footer-cta { padding: 70px 24px; }
+ .divider { padding: 0 24px; }
+ }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav id="nav">
+ <div class="nav-logo">James Grafton Coaching</div>
+ <ul class="nav-links">
+ <li><a href="#opportunity">Opportunity</a></li>
+ <li><a href="#strategy">Strategy</a></li>
+ <li><a href="#silos">Content Silos</a></li>
+ <li><a href="#fireside">Fireside</a></li>
+ <li><a href="#timeline">Timeline</a></li>
+ <li><a href="#outcomes">Outcomes</a></li>
+ </ul>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-grid-lines"></div>
+ <div class="hero-content">
+ <div class="hero-eyebrow">SEO Growth Strategy — 6 Month Plan</div>
+ <h1 class="hero-title">
+ Your Path to<br>
+ <em>Owning</em><br>
+ <span class="outline">Business Coach</span><br>
+ in Australia
+ </h1>
+ <p class="hero-sub">A complete content authority strategy designed to make James Grafton the most visible, most trusted business coach in Australia — generating consistent inbound leads from people already searching for you.</p>
+ <a href="#outcomes" class="hero-cta">See the outcomes →</a>
+ </div>
+ <div class="hero-stat-strip">
+ <div class="hero-stat">
+ <div class="num">18K</div>
+ <div class="lbl">Monthly searches</div>
+ </div>
+ <div class="hero-stat">
+ <div class="num">87</div>
+ <div class="lbl">Keyword opportunities</div>
+ </div>
+ <div class="hero-stat">
+ <div class="num">6</div>
+ <div class="lbl">Month plan</div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ OPPORTUNITY ════════ -->
+<section id="opportunity" class="opportunity-bg">
+ <div class="section-wrap">
+ <div class="section-label reveal">The Opportunity</div>
+ <h2 class="section-title reveal reveal-delay-1">18,090 people search<br>for a business coach<br><em>every single month.</em></h2>
+
+ <div class="opp-grid">
+ <div class="opp-left reveal">
+ <div class="big-number"><span></span>18K<span>+</span></div>
+ <p class="big-desc">Monthly searches in Australia for business coaching services. These are real business owners, actively typing into Google right now, looking for exactly what James offers.</p>
+
+ <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px;">The average keyword difficulty across these 87 search terms is just <strong style="color:var(--text)">26.49%</strong> — well within reach with a structured content strategy. Many of the highest-intent keywords have difficulty scores under 15%.</p>
+
+ <div class="kd-bar-list">
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"builders business coach"</span><span class="pct">KD 9% — Very Easy</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.09" style="width:9%; background:#4CAF7C;"></div></div>
+ </div>
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"executive business coaching"</span><span class="pct">KD 12% — Easy</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.12" style="width:12%; background:#4CAF7C;"></div></div>
+ </div>
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"trades business coach"</span><span class="pct">KD 12% — Easy</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.12" style="width:12%; background:#4CAF7C;"></div></div>
+ </div>
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"business coach sunshine coast"</span><span class="pct">KD 6% — Trivial</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.06" style="width:6%; background:#4CAF7C;"></div></div>
+ </div>
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"business coach Brisbane"</span><span class="pct">KD 25% — Moderate</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.25" style="width:25%; background:var(--gold);"></div></div>
+ </div>
+ <div class="kd-item">
+ <div class="kd-item-head"><span>"business coach"</span><span class="pct">KD 56% — Long-term</span></div>
+ <div class="kd-track"><div class="kd-fill" data-width="0.56" style="width:56%; background:#E05C4C;"></div></div>
+ </div>
+ </div>
+
+ <div class="quick-wins-strip" style="margin-top:28px;">
+ <div class="qw-label"> Quick Win Keywords — Rankable in 4–8 Weeks</div>
+ <div class="qw-tags">
+ <span class="qw-tag">builders business coach · KD 9%</span>
+ <span class="qw-tag">business growth coach · KD 9%</span>
+ <span class="qw-tag">coaching executive business · KD 8%</span>
+ <span class="qw-tag">business coach sunshine coast · KD 6%</span>
+ <span class="qw-tag">business coach canberra · KD 10%</span>
+ <span class="qw-tag">trades business coach · KD 12%</span>
+ <span class="qw-tag">allied health business coach · KD 8%</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="opp-right reveal reveal-delay-2">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Top Keywords by Volume</p>
+ <table class="keyword-table">
+ <thead>
+ <tr>
+ <th>Keyword</th>
+ <th>Vol / Month</th>
+ <th>Difficulty</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr><td>business coach</td><td>1,600</td><td><span class="kw-pill kw-high">KD 56%</span></td></tr>
+ <tr><td>business coaching</td><td>1,300</td><td><span class="kw-pill kw-high">KD 50%</span></td></tr>
+ <tr><td>business and coaching</td><td>1,000</td><td><span class="kw-pill kw-med">KD 35%</span></td></tr>
+ <tr><td>business coach melbourne</td><td>590</td><td><span class="kw-pill kw-med">KD 25%</span></td></tr>
+ <tr><td>business coach sydney</td><td>590</td><td><span class="kw-pill kw-med">KD 25%</span></td></tr>
+ <tr><td>what does a business coach do</td><td>320</td><td><span class="kw-pill kw-low">KD 15%</span></td></tr>
+ <tr><td>do I need a business coach</td><td>210</td><td><span class="kw-pill kw-low">KD 12%</span></td></tr>
+ <tr><td>executive business coaching</td><td>140</td><td><span class="kw-pill kw-low">KD 12%</span></td></tr>
+ <tr><td>business coach sunshine coast</td><td>110</td><td><span class="kw-pill kw-low">KD 6%</span></td></tr>
+ <tr><td>builders business coach</td><td>90</td><td><span class="kw-pill kw-low">KD 9%</span></td></tr>
+ <tr><td>trades business coach</td><td>70</td><td><span class="kw-pill kw-low">KD 12%</span></td></tr>
+ <tr><td>business growth coach</td><td>70</td><td><span class="kw-pill kw-low">KD 9%</span></td></tr>
+ </tbody>
+ </table>
+
+ <div style="margin-top:32px;padding:24px;background:var(--dark3);border:1px solid var(--dim);">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">The Main Competitor — Hustle & Heart</p>
+ <p style="font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:12px;">The current top-ranked business coach in Brisbane has an Authority Score of just <strong style="color:var(--text)">24</strong> and only <strong style="color:var(--text)">433 organic visitors per month</strong>. Their site is old, slow, and poorly structured.</p>
+ <p style="font-size:13px;color:var(--text);line-height:1.75;">They rank on content volume alone — no strategy, no silo, no schema. This means James can overtake them within 3–4 months with a disciplined content approach.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ STRATEGY ════════ -->
+<section id="strategy">
+ <div class="section-wrap">
+ <div class="section-label reveal">The Approach</div>
+ <h2 class="section-title reveal reveal-delay-1">Three engines.<br><em>One compounding result.</em></h2>
+ <p class="section-desc reveal reveal-delay-2">The strategy doesn't rely on any single tactic. It combines immediate distribution, topical authority, and long-term search positioning to build momentum that grows on itself.</p>
+
+ <div class="strategy-grid reveal reveal-delay-2">
+ <div class="strategy-card">
+ <div class="card-num">01</div>
+ <div class="card-title">Immediate Distribution via Fireside</div>
+ <p class="card-desc">Use the Fireside community to generate visibility and leads from day one — before organic rankings develop.</p>
+ <ul class="card-list">
+ <li>17,000 members in the Facebook group</li>
+ <li>Panel expert posts reach up to 10,000 views</li>
+ <li>10,000-subscriber email newsletter</li>
+ <li>YouTube, LinkedIn, Google Business Profile</li>
+ <li>"Fireside says he's good" — not James saying it</li>
+ </ul>
+ </div>
+ <div class="strategy-card">
+ <div class="card-num">02</div>
+ <div class="card-title">Topical Authority via Content Silos</div>
+ <p class="card-desc">Build 6 structured content silos that signal deep expertise to Google across every topic related to business coaching.</p>
+ <ul class="card-list">
+ <li>6 pillar pages (3,000–4,000+ words each)</li>
+ <li>41 cluster articles feeding each pillar</li>
+ <li>Strategic internal linking architecture</li>
+ <li>FAQ, Person & LocalBusiness schema markup</li>
+ <li>Start with low-difficulty niches, scale up</li>
+ </ul>
+ </div>
+ <div class="strategy-card">
+ <div class="card-num">03</div>
+ <div class="card-title">Long-Term Search Positioning</div>
+ <p class="card-desc">Once authority is established in niche terms, compete for the high-volume, high-value keywords that generate leads at scale.</p>
+ <ul class="card-list">
+ <li>Month 1–2: KD 6–15% (quick wins)</li>
+ <li>Month 3–4: KD 20–26% (mid targets)</li>
+ <li>Month 5–6: "business coach Brisbane" top 5</li>
+ <li>Post 6 months: "business coach" KD 56%</li>
+ <li>Compounding traffic — no ongoing ad spend</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ SILOS ════════ -->
+<section id="silos" class="silos-bg">
+ <div class="section-wrap">
+ <div class="silos-intro">
+ <div>
+ <div class="section-label reveal">Content Architecture</div>
+ <h2 class="section-title reveal reveal-delay-1">6 authority silos.<br><em>47 pieces of content.</em></h2>
+ </div>
+ <div class="reveal reveal-delay-2">
+ <p style="font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:20px;">A content silo is a structured hierarchy of content where every article reinforces the authority of the main topic. Instead of isolated blog posts, every piece of content links to a central pillar page — concentrating SEO authority exactly where it needs to be.</p>
+ <p style="font-size:14px;color:var(--muted);line-height:1.85;">Each of the 9 existing articles on the website gets optimised in Week 1. New content is published at a cadence of 2+ pieces per week, prioritising the lowest-difficulty keywords first to build early rankings and momentum.</p>
+ </div>
+ </div>
+
+ <div class="silo-grid">
+ <div class="silo-card reveal">
+ <span class="silo-badge badge-core">Priority #1</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Business Coaching</div>
+ <div class="silo-kw">business coach Brisbane · KD 25%</div>
+ <p class="silo-desc">The primary silo. Pillar page targets "business coach Brisbane" supported by 6 cluster articles covering everything from what a coach does to ROI and how to choose one.</p>
+ </div>
+ <div class="silo-card reveal reveal-delay-1">
+ <span class="silo-badge badge-core">Priority #2</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Scaling a Business</div>
+ <div class="silo-kw">how to scale a business · KD 28%</div>
+ <p class="silo-desc">James' core expertise. The $0 to $20M story as a pillar, supported by articles on systems, automation, scaling service businesses, and removing yourself as the bottleneck.</p>
+ </div>
+ <div class="silo-card reveal reveal-delay-2">
+ <span class="silo-badge badge-core">Priority #3</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Leadership & Teams</div>
+ <div class="silo-kw">leadership coaching Australia · KD 22%</div>
+ <p class="silo-desc">From technician to CEO. Covers leadership coaching, accountability, team culture, delegation, and stopping the bottleneck pattern most business owners fall into.</p>
+ </div>
+ <div class="silo-card reveal reveal-delay-1">
+ <span class="silo-badge badge-core">Priority #4</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Revenue & Finance</div>
+ <div class="silo-kw">business revenue growth · KD 26%</div>
+ <p class="silo-desc">Anchored by the $30K guarantee. Covers cash flow, pricing strategy, predictable revenue, and the full breakdown of how the guarantee works and what clients can expect.</p>
+ </div>
+ <div class="silo-card reveal reveal-delay-2">
+ <span class="silo-badge badge-core">Priority #5</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Entrepreneurship</div>
+ <div class="silo-kw">how to start a business Australia · KD 24%</div>
+ <p class="silo-desc">The full entrepreneur journey. James' personal story from -$24 to $20M+ as a powerful E-E-A-T anchor, supported by articles on mindset, failure, and the employee-to-entrepreneur transition.</p>
+ </div>
+ <div class="silo-card reveal reveal-delay-3">
+ <span class="silo-badge badge-fast"> First Mover</span>
+ <span class="silo-icon"></span>
+ <div class="silo-name">Niche Industries</div>
+ <div class="silo-kw">trades coach · KD 12% · builders · KD 9%</div>
+ <p class="silo-desc">The fastest path to rankings. Builders, tradespeople, executives, allied health. These keywords have KD scores as low as 6–12% and are rankable within 4–8 weeks of publishing.</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ FIRESIDE ════════ -->
+<section id="fireside">
+ <div class="section-wrap">
+ <div class="section-label reveal">Distribution Engine</div>
+ <h2 class="section-title reveal reveal-delay-1">Fireside turns content<br>into <em>immediate leads.</em></h2>
+
+ <div class="fireside-layout">
+ <div>
+ <div class="fireside-stat-block reveal">
+ <div class="fs-stat">
+ <div class="fs-num">17K</div>
+ <div class="fs-lbl">FB Group Members</div>
+ </div>
+ <div class="fs-stat">
+ <div class="fs-num">10K</div>
+ <div class="fs-lbl">Views per Expert Post</div>
+ </div>
+ <div class="fs-stat">
+ <div class="fs-num">10K</div>
+ <div class="fs-lbl">Email Subscribers</div>
+ </div>
+ <div class="fs-stat">
+ <div class="fs-num">3×</div>
+ <div class="fs-lbl">Newsletter Features</div>
+ </div>
+ </div>
+
+ <blockquote class="fireside-quote reveal reveal-delay-1">
+ "Fireside says he is good — not James saying he is good."
+ </blockquote>
+ <p class="fireside-quote-attr reveal reveal-delay-2">— Liberty Digital (The key insight behind this strategy)</p>
+
+ <p style="font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:24px;" class="reveal reveal-delay-2">Third-party validation is exponentially more powerful than self-promotion. Every time James comments in the group as a panellist, Facebook displays his "Group Expert" badge — making every interaction a trust signal to 17,000 business owners.</p>
+
+ <p style="font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:16px;" class="reveal reveal-delay-3">The SEO content and the Fireside distribution are designed to work together. Every article published to the website gets distributed through the Fireside ecosystem the same week — generating both immediate traffic and long-term search authority.</p>
+ </div>
+
+ <div>
+ <div class="channel-list reveal reveal-delay-1">
+ <div class="channel-item">
+ <div class="channel-icon"></div>
+ <div class="channel-info">
+ <div class="channel-name">Fireside Facebook Group</div>
+ <div class="channel-detail">1x per week · Panel expert post with comments · Pin intro video permanently</div>
+ </div>
+ <div class="channel-reach">Up to 10,000 views</div>
+ </div>
+ <div class="channel-item">
+ <div class="channel-icon"></div>
+ <div class="channel-info">
+ <div class="channel-name">Fireside Newsletter</div>
+ <div class="channel-detail">3 features across 6 months · Months 3, 5, and 6</div>
+ </div>
+ <div class="channel-reach">10,000 emails</div>
+ </div>
+ <div class="channel-item">
+ <div class="channel-icon"></div>
+ <div class="channel-info">
+ <div class="channel-name">Fireside YouTube Channel</div>
+ <div class="channel-detail">3 videos · Titles optimised for target keywords · SEO compound value</div>
+ </div>
+ <div class="channel-reach">Ongoing SEO</div>
+ </div>
+ <div class="channel-item">
+ <div class="channel-icon"></div>
+ <div class="channel-info">
+ <div class="channel-name">LinkedIn — James' Profile</div>
+ <div class="channel-detail">Repurpose SEO content · ~8,000 followers · Drives traffic back to site</div>
+ </div>
+ <div class="channel-reach">~8,000 followers</div>
+ </div>
+ <div class="channel-item">
+ <div class="channel-icon"></div>
+ <div class="channel-info">
+ <div class="channel-name">Google Business Profile</div>
+ <div class="channel-detail">Weekly posts · Review collection from clients · Critical for local SEO</div>
+ </div>
+ <div class="channel-reach">Local search</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ TIMELINE ════════ -->
+<section id="timeline" style="background:var(--dark2);border-top:1px solid var(--dim);border-bottom:1px solid var(--dim);">
+ <div class="section-wrap">
+ <div class="timeline-head">
+ <div>
+ <div class="section-label reveal">Execution Plan</div>
+ <h2 class="section-title reveal reveal-delay-1">Six months.<br><em>Seven milestones.</em></h2>
+ </div>
+ <div class="reveal reveal-delay-2">
+ <p style="font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:16px;">The plan is sequenced to generate quick wins in the first 4 weeks — building confidence and early rankings — before progressively tackling more competitive keywords as authority grows.</p>
+ <p style="font-size:14px;color:var(--muted);line-height:1.85;">The 9 existing articles on the site are the starting point. They get optimised and distributed immediately, generating results before any new content is even written.</p>
+ </div>
+ </div>
+
+ <div class="timeline">
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Weeks 1–2 · Foundation</div>
+ <div class="tl-title">Technical Setup + Existing Content Optimised</div>
+ <p class="tl-desc">GA4, Google Search Console, and Google Business Profile go live. All 9 existing articles are optimised with internal links, FAQ schema, and improved meta titles. The three best articles are distributed to the Fireside Facebook group immediately. James' intro video is pinned permanently to the top of the group.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">GA4 + GSC live</span>
+ <span class="tl-tag">GBP optimised</span>
+ <span class="tl-tag">9 articles optimised</span>
+ <span class="tl-tag">3 Fireside posts</span>
+ <span class="tl-tag">Video pinned</span>
+ </div>
+ <div class="tl-kpi">Early traffic from Fireside distribution begins immediately</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 1 · Quick Wins</div>
+ <div class="tl-title">Silo 1 Pillar + Silo 6 Niche Articles Live</div>
+ <p class="tl-desc">The Business Coach Brisbane pillar page launches (4,000+ words). The Niche Industries pillar goes live alongside four cluster articles targeting the lowest-difficulty keywords in the dataset — KD 6–15%. These are the fastest path to Google rankings, typically appearing within 4–8 weeks of publishing.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">Pillar: Business Coach Brisbane</span>
+ <span class="tl-tag">Pillar: Niche Industries</span>
+ <span class="tl-tag">Builders coach · KD 9%</span>
+ <span class="tl-tag">Executive coaching · KD 12%</span>
+ <span class="tl-tag">Location: Brisbane + Sunshine Coast</span>
+ </div>
+ <div class="tl-kpi">First keyword rankings appear. 500–800 organic visits/month.</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 2 · Scaling Silo</div>
+ <div class="tl-title">Scaling Pillar + Informational Content</div>
+ <p class="tl-desc">The How to Scale a Business pillar launches, connecting all existing scaling content into a coherent authority hub. More niche quick-win articles publish. Top-of-funnel informational articles capture prospects earlier in their decision journey. Two location pages extend geographic reach.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">Pillar: How to Scale</span>
+ <span class="tl-tag">Do I need a coach · KD 12%</span>
+ <span class="tl-tag">Business growth coach · KD 9%</span>
+ <span class="tl-tag">Canberra location · KD 10%</span>
+ </div>
+ <div class="tl-kpi">15+ keywords tracked. 800–1,200 visits/month.</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 3 · Authority + E-E-A-T</div>
+ <div class="tl-title">Leadership & Revenue Pillars + James' Story</div>
+ <p class="tl-desc">Two more pillar pages launch. The most important E-E-A-T page of the entire strategy publishes: James' story, from -$24 in the bank to $20M+. This single page, written with real dates and numbers, builds more search credibility than any other piece of content. First YouTube video. Fireside Newsletter Feature #1 hits 10,000 inboxes.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">Pillar: Leadership Coaching</span>
+ <span class="tl-tag">Pillar: Revenue Guarantee</span>
+ <span class="tl-tag">James' Story page</span>
+ <span class="tl-tag">1st YouTube video</span>
+ <span class="tl-tag">Newsletter Feature #1</span>
+ </div>
+ <div class="tl-kpi">"Business coach Brisbane" entering top 10. 1,000–1,600 visits/month.</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 4 · Silo 5 + Optimisation</div>
+ <div class="tl-title">Entrepreneurship Pillar + Rankings Review</div>
+ <p class="tl-desc">The fifth pillar launches. A full rankings review identifies articles sitting in positions 11–20 and expands them to push into the top 10. The existing articles on free sessions and hiring get re-optimised. The team starts building backlinks through the Fireside partner network.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">Pillar: Entrepreneurship</span>
+ <span class="tl-tag">Rankings review + expansion</span>
+ <span class="tl-tag">35+ articles live</span>
+ <span class="tl-tag">2nd YouTube video</span>
+ </div>
+ <div class="tl-kpi">"Business coach Brisbane" top 5. 1,400–2,000 visits/month. 8–15 leads/month.</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 5 · Complete Clusters</div>
+ <div class="tl-title">All Remaining Cluster Articles + Technical Audit</div>
+ <p class="tl-desc">The final cluster articles across all silos are published. A full technical audit checks Core Web Vitals, schema validation, and broken links. Fireside Newsletter Feature #2 shares the 3-month results — using real traffic data as social proof to drive new leads.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">42+ articles live</span>
+ <span class="tl-tag">Full technical audit</span>
+ <span class="tl-tag">Newsletter Feature #2</span>
+ <span class="tl-tag">40+ GBP reviews</span>
+ </div>
+ <div class="tl-kpi">35+ keywords ranked. 1,800–2,500 visits/month. 15–25 leads/month.</div>
+ </div>
+ </div>
+
+ <div class="tl-item reveal">
+ <div class="tl-dot-col"><div class="tl-dot"></div></div>
+ <div class="tl-content">
+ <div class="tl-month">Month 6 · Complete + Report</div>
+ <div class="tl-title">All 47 Articles Live. Full Audit. 6-Month Results.</div>
+ <p class="tl-desc">The complete content silo is live. A full internal link audit confirms every cluster article links correctly to its pillar. Months 1–2 articles are updated with fresh data. The 6-month results are published as a LinkedIn post and Fireside newsletter — the best social proof James has ever had. The foundation is set to now attack "business coach" at KD 56%.</p>
+ <div class="tl-deliverables">
+ <span class="tl-tag">47 articles live</span>
+ <span class="tl-tag">All 6 silos complete</span>
+ <span class="tl-tag">Newsletter Feature #3</span>
+ <span class="tl-tag">6-month results report</span>
+ <span class="tl-tag">45+ GBP reviews</span>
+ </div>
+ <div class="tl-kpi">2,000–3,000 visits/month. 20–35 leads/month. All silos ranking.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ OUTCOMES ════════ -->
+<section id="outcomes" class="outcomes-bg">
+ <div class="section-wrap">
+ <div class="outcomes-intro">
+ <div class="section-label">By Month 6</div>
+ <h2 class="section-title">What this plan<br><em>delivers for James.</em></h2>
+ <p class="section-desc">These are projected outcomes based on the keyword data, competitor analysis, and the cadence of the 6-month plan. They represent conservative estimates — the floor, not the ceiling.</p>
+ </div>
+
+ <div class="outcomes-big-grid reveal">
+ <div class="outcome-card">
+ <div class="outcome-before">Where you are now</div>
+ <div class="outcome-before-val">~0</div>
+ <span class="outcome-arrow">↓</span>
+ <div class="outcome-after">Month 6 target</div>
+ <div class="outcome-after-val">80+</div>
+ <div class="outcome-label">Keywords ranked in<br>Google Australia</div>
+ </div>
+ <div class="outcome-card">
+ <div class="outcome-before">Where you are now</div>
+ <div class="outcome-before-val">~200</div>
+ <span class="outcome-arrow">↓</span>
+ <div class="outcome-after">Month 6 target</div>
+ <div class="outcome-after-val">2,000–<br>3,000</div>
+ <div class="outcome-label">Organic visitors<br>per month</div>
+ </div>
+ <div class="outcome-card">
+ <div class="outcome-before">Where you are now</div>
+ <div class="outcome-before-val">~2–3</div>
+ <span class="outcome-arrow">↓</span>
+ <div class="outcome-after">Month 6 target</div>
+ <div class="outcome-after-val">20–35</div>
+ <div class="outcome-label">Organic leads<br>per month</div>
+ </div>
+ <div class="outcome-card">
+ <div class="outcome-before">GBP reviews now</div>
+ <div class="outcome-before-val">Few</div>
+ <span class="outcome-arrow">↓</span>
+ <div class="outcome-after">Month 6 target</div>
+ <div class="outcome-after-val">45+</div>
+ <div class="outcome-label">Google Business Profile<br>verified reviews</div>
+ </div>
+ </div>
+
+ <div class="outcomes-detail-grid">
+ <div class="outcome-detail reveal">
+ <span class="od-icon"></span>
+ <div class="od-title">Local Authority — Brisbane</div>
+ <div class="od-value">Top 3–5</div>
+ <p class="od-desc">"Business coach Brisbane" — the primary local keyword — is projected to rank in the top 3–5 positions by month 5–6. This single ranking alone could generate 10–15 qualified leads per month.</p>
+ </div>
+ <div class="outcome-detail reveal reveal-delay-1">
+ <span class="od-icon"></span>
+ <div class="od-title">Niche Rankings — Weeks 4–8</div>
+ <div class="od-value">Top 3</div>
+ <p class="od-desc">Builders coach (KD 9%), trades coach (KD 12%), and executive coaching (KD 12%) are expected to rank in the top 3 within 4–8 weeks of publishing. These are high-intent, high-ticket audiences.</p>
+ </div>
+ <div class="outcome-detail reveal reveal-delay-2">
+ <span class="od-icon"></span>
+ <div class="od-title">Fireside Reach — Month 1</div>
+ <div class="od-value">10,000+</div>
+ <p class="od-desc">Panel expert posts in the Fireside group reach up to 10,000 views per post. From week one, James has an audience. The SEO is building in the background while distribution is working immediately.</p>
+ </div>
+ <div class="outcome-detail reveal reveal-delay-1">
+ <span class="od-icon"></span>
+ <div class="od-title">Topical Authority Established</div>
+ <div class="od-value">6 Silos</div>
+ <p class="od-desc">By month 6, 47 pieces of interconnected content signal to Google that jamesgrafton.au is the definitive resource on business coaching in Australia. This is the foundation for competing with "business coach" at KD 56%.</p>
+ </div>
+ <div class="outcome-detail reveal reveal-delay-2">
+ <span class="od-icon"></span>
+ <div class="od-title">Revenue Impact — Conservative</div>
+ <div class="od-value">$300K+</div>
+ <p class="od-desc">At 20–35 leads/month with James' conversion rate and average client value, even a conservative close rate generates over $300,000 in new client revenue by month 6. The SEO compounds — leads keep coming without paying for ads.</p>
+ </div>
+ <div class="outcome-detail reveal reveal-delay-3">
+ <span class="od-icon"></span>
+ <div class="od-title">The Long Game — Month 12+</div>
+ <div class="od-value">Market Leader</div>
+ <p class="od-desc">The 6-month plan sets the stage to attack "business coach" (KD 56%) and "business coaching" (KD 50%) — the highest-volume terms in the entire dataset. With the silo complete, these become achievable targets rather than distant dreams.</p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ COMPETITIVE EDGE ════════ -->
+<section>
+ <div class="section-wrap">
+ <div class="section-label reveal">Why James Wins</div>
+ <h2 class="section-title reveal reveal-delay-1">The competitors are weak.<br><em>James has the receipts.</em></h2>
+
+ <div class="comp-grid">
+ <div class="reveal">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">James vs. Current Market Leaders</p>
+ <table class="comp-table">
+ <thead>
+ <tr><th>Factor</th><th>Competitors</th><th>James Grafton</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Proven results</td><td class="them">Vague, unverifiable</td><td class="us">$500M+ for 200+ clients</td></tr>
+ <tr><td>Coaching model</td><td class="them">Group / academies</td><td class="us">1-on-1 only</td></tr>
+ <tr><td>Financial guarantee</td><td class="them">None</td><td class="us">$30K in 4mo or 100% back</td></tr>
+ <tr><td>Transparency</td><td class="them">Inflated stats</td><td class="us">Real numbers, publicly</td></tr>
+ <tr><td>Site speed</td><td class="them">Slow, old WordPress</td><td class="us">Modern, fast, structured</td></tr>
+ <tr><td>Content structure</td><td class="them">No silo, no strategy</td><td class="us">6-silo authority architecture</td></tr>
+ <tr><td>Schema markup</td><td class="them">None</td><td class="us">FAQ + Person + LocalBusiness</td></tr>
+ <tr><td>Competitor auth. score</td><td class="them">24 (Hustle & Heart)</td><td class="us">Building from ground up</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="reveal reveal-delay-2">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">James' Unique Advantages in SEO</p>
+ <div class="differentiators">
+ <div class="diff-item">
+ <div class="diff-icon"></div>
+ <div>
+ <div class="diff-title">$20M Built From Nothing</div>
+ <p class="diff-desc">Google's E-E-A-T framework rewards real experience. James' story — from -$24 to $20M+ without partnerships or inheritance — is the single most powerful SEO credential in this space.</p>
+ </div>
+ </div>
+ <div class="diff-item">
+ <div class="diff-icon"></div>
+ <div>
+ <div class="diff-title">The Fireside Ecosystem</div>
+ <p class="diff-desc">Most coaches have no distribution channel. James has 17,000 ideal clients already in a Facebook group, a 10K email list, YouTube, and LinkedIn. The content distributes instantly.</p>
+ </div>
+ </div>
+ <div class="diff-item">
+ <div class="diff-icon"></div>
+ <div>
+ <div class="diff-title">Brisbane = Uncontested Local</div>
+ <p class="diff-desc">The main competitor ranks from Sydney. There is no dominant Brisbane-based coach in Google's local results. This is a clear gap that a dedicated local SEO strategy fills directly.</p>
+ </div>
+ </div>
+ <div class="diff-item">
+ <div class="diff-icon"></div>
+ <div>
+ <div class="diff-title">The $30K Guarantee</div>
+ <p class="diff-desc">No other coach offers a money-back guarantee of this size. In SEO terms, this becomes a FAQ schema asset, a trust signal, and a featured snippet opportunity that no competitor can match.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ════════ WHAT'S INCLUDED ════════ -->
+<section class="investment-bg">
+ <div class="section-wrap">
+ <div class="section-label reveal">What's Included</div>
+ <h2 class="section-title reveal reveal-delay-1">Everything needed to<br><em>dominate the search results.</em></h2>
+
+ <div class="investment-layout">
+ <div>
+ <div class="investment-card reveal">
+ <div class="inv-header">
+ <div>
+ <div class="inv-title">Content & SEO</div>
+ <div class="inv-sub">The full authority architecture</div>
+ </div>
+ <span class="inv-badge">47 pieces</span>
+ </div>
+ <ul class="inv-list">
+ <li><strong>6 pillar pages</strong> — 3,000–4,000+ words each with full schema markup</li>
+ <li><strong>41 cluster articles</strong> — strategically mapped to keyword targets</li>
+ <li><strong>9 existing articles optimised</strong> — internal links, schema, meta titles</li>
+ <li><strong>6 location pages</strong> — Brisbane, QLD, Sunshine Coast, Canberra, Newcastle, Australia</li>
+ <li><strong>Internal linking architecture</strong> — every article linking correctly within its silo</li>
+ <li><strong>FAQ schema markup</strong> — on every pillar and cluster page</li>
+ <li><strong>Google Business Profile</strong> — setup, weekly posts, review strategy</li>
+ <li><strong>Technical SEO</strong> — GA4, GSC, Core Web Vitals, sitemap</li>
+ </ul>
+ </div>
+
+ <div class="investment-card reveal reveal-delay-1" style="margin-top:16px;">
+ <div class="inv-header">
+ <div>
+ <div class="inv-title">Distribution & Fireside</div>
+ <div class="inv-sub">Immediate reach from week one</div>
+ </div>
+ <span class="inv-badge">25 actions</span>
+ </div>
+ <ul class="inv-list">
+ <li><strong>Weekly Fireside FB group posts</strong> — panel expert format for maximum reach</li>
+ <li><strong>3 newsletter features</strong> — Months 3, 5, and 6 (10,000 subscribers)</li>
+ <li><strong>3 YouTube videos</strong> — keyword-optimised titles on Fireside channel</li>
+ <li><strong>LinkedIn repurposing</strong> — SEO articles adapted for James' 8K followers</li>
+ <li><strong>James' intro video pinned</strong> — permanently visible to all group visitors</li>
+ <li><strong>Review collection strategy</strong> — target 45+ GBP reviews in 6 months</li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="reveal reveal-delay-2">
+ <div style="background:var(--dark);border:1px solid var(--dim);padding:36px;margin-bottom:20px;">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">Projected Month-by-Month Traffic Growth</p>
+ <div style="display:flex;flex-direction:column;gap:12px;">
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Weeks 1–2</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">Fireside traffic begins</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:5%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 1</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">500–800 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:16%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 2</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">800–1,200 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:27%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 3</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">1,000–1,600 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:38%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 4</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">1,400–2,000 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:52%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 5</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">1,800–2,500 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:70%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ <div>
+ <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;"><span style="color:var(--muted);">Month 6</span><span style="font-family:'DM Mono',monospace;color:var(--gold);">2,000–3,000 / month</span></div>
+ <div style="height:6px;background:var(--dark3);border-radius:3px;overflow:hidden;"><div style="height:100%;width:88%;background:var(--gold);border-radius:3px;"></div></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="roi-box reveal reveal-delay-2">
+ <div class="roi-label">The Math on Leads</div>
+ <div class="roi-calc">
+ <strong>20–35 leads/month</strong> by month 6<br>
+ at even a conservative close rate<br>
+ and James' average client value<br>
+ = <strong>$300,000+ in new revenue</strong><br>
+ generated without paid advertising.
+ </div>
+ </div>
+
+ <div style="margin-top:20px;padding:22px 24px;background:var(--dark3);border:1px solid var(--dim);" class="reveal reveal-delay-3">
+ <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">The Key Difference vs Paid Ads</p>
+ <p style="font-size:13px;color:var(--muted);line-height:1.8;">Paid traffic stops the moment you stop paying. Organic SEO compounds over time — every article published in Month 1 still drives traffic in Month 24. The 47 pieces of content built over 6 months become permanent digital assets that generate leads indefinitely.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ════════ FOOTER CTA ════════ -->
+<section class="footer-cta">
+ <div class="footer-cta-bg"></div>
+ <div class="footer-cta-grid"></div>
+ <div class="footer-cta-content">
+ <div class="footer-eyebrow">Ready to get started</div>
+ <h2 class="footer-title">The business owners<br>searching for a coach<br><em>should find James.</em></h2>
+ <p class="footer-desc">18,090 searches happen every month. Right now, none of them lead to jamesgrafton.au. This plan changes that — in 6 months.</p>
+ </div>
+</section>
+
+<div class="footer-bottom">
+ Prepared by Liberty Digital × AI Research &nbsp;·&nbsp; jamesgrafton.au &nbsp;·&nbsp; Brisbane, Australia
+</div>
+
+<script>
+ // Progress bar
+ window.addEventListener('scroll', () => {
+ const scroll = window.scrollY;
+ const total = document.body.scrollHeight - window.innerHeight;
+ document.getElementById('progress').style.width = (scroll / total * 100) + '%';
+ });
+
+ // Nav scroll effect
+ const nav = document.getElementById('nav');
+ window.addEventListener('scroll', () => {
+ nav.classList.toggle('scrolled', window.scrollY > 60);
+ });
+
+ // Reveal on scroll
+ const reveals = document.querySelectorAll('.reveal');
+ const obs = new IntersectionObserver(entries => {
+ entries.forEach(e => {
+ if (e.isIntersecting) {
+ e.target.classList.add('visible');
+ obs.unobserve(e.target);
+ }
+ });
+ }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+ reveals.forEach(r => obs.observe(r));
+
+ // KD bar animation
+ const kdObs = new IntersectionObserver(entries => {
+ entries.forEach(e => {
+ if (e.isIntersecting) {
+ e.target.querySelectorAll('.kd-fill').forEach((bar, i) => {
+ setTimeout(() => bar.classList.add('animate'), i * 120);
+ });
+ kdObs.unobserve(e.target);
+ }
+ });
+ }, { threshold: 0.2 });
+ document.querySelectorAll('.kd-bar-list').forEach(l => kdObs.observe(l));
+
+ // Counter animation
+ function animateCounter(el, target, duration, suffix) {
+ const start = performance.now();
+ const isDecimal = target % 1 !== 0;
+ const update = now => {
+ const elapsed = now - start;
+ const progress = Math.min(elapsed / duration, 1);
+ const ease = 1 - Math.pow(1 - progress, 4);
+ const current = Math.round(target * ease * (isDecimal ? 10 : 1)) / (isDecimal ? 10 : 1);
+ el.textContent = current.toLocaleString() + (suffix || '');
+ if (progress < 1) requestAnimationFrame(update);
+ };
+ requestAnimationFrame(update);
+ }
+
+ // Smooth scroll for nav links
+ document.querySelectorAll('a[href^="#"]').forEach(a => {
+ a.addEventListener('click', e => {
+ e.preventDefault();
+ const target = document.querySelector(a.getAttribute('href'));
+ if (target) target.scrollIntoView({ behavior: 'smooth' });
+ });
+ });
+</script>
+</body>
+</html>
